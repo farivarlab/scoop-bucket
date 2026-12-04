@@ -1,0 +1,33 @@
+name: Test manifest
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate JSON
+        shell: pwsh
+        run: Get-ChildItem bucket/*.json | ForEach-Object { Get-Content $_ -Raw | ConvertFrom-Json | Out-Null }
+      - name: Install Scoop
+        shell: pwsh
+        run: |
+          Invoke-RestMethod -Uri https://get.scoop.sh -OutFile install-scoop.ps1
+          ./install-scoop.ps1 -RunAsAdmin
+          Add-Content -Path $env:GITHUB_PATH -Value "$env:USERPROFILE\scoop\shims"
+      - name: Install from this checkout
+        shell: pwsh
+        run: |
+          scoop bucket add local "$env:GITHUB_WORKSPACE"
+          scoop install local/raw-mri-data-explorer
+          if (-not (Get-Command raw-mri-data-explorer -ErrorAction SilentlyContinue)) { throw "shim missing" }
+          $exe = "$env:USERPROFILE\scoop\apps\raw-mri-data-explorer\current\Raw MRI Data Explorer.exe"
+          if (-not (Test-Path $exe)) { throw "app not installed at $exe" }
+          scoop uninstall raw-mri-data-explorer

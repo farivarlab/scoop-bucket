@@ -1,0 +1,35 @@
+{
+    "version": "0.2.0",
+    "description": "Native Qt desktop explorer for Siemens MRI Twix raw data",
+    "homepage": "https://github.com/farivarlab/RAWDATA_Viewer",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/farivarlab/RAWDATA_Viewer/releases/download/v0.2.0/RawMRIDataExplorer-0.2.0-windows-x64.zip",
+            "hash": "5ae6b2467cd6f0e0279ad95dfe338d0f2d320d14054b2ebe3bdd9c2b57b12dec"
+        }
+    },
+    "extract_dir": "Raw MRI Data Explorer",
+    "bin": [
+        [
+            "Raw MRI Data Explorer.exe",
+            "raw-mri-data-explorer"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Raw MRI Data Explorer.exe",
+            "Raw MRI Data Explorer"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/farivarlab/RAWDATA_Viewer"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/farivarlab/RAWDATA_Viewer/releases/download/v$version/RawMRIDataExplorer-$version-windows-x64.zip"
+            }
+        }
+    }
+}
