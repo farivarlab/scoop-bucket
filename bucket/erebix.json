@@ -1,0 +1,35 @@
+{
+    "version": "0.4.0",
+    "description": "Erebix: Siemens Twix raw data viewer (formerly Raw MRI Data Explorer)",
+    "homepage": "https://github.com/farivarlab/RAWDATA_Viewer",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/farivarlab/RAWDATA_Viewer/releases/download/v0.4.0/Erebix-0.4.0-windows-x64.zip",
+            "hash": "50aa9bc20cdacd6898c611ec6c3d47ea9b3a49eb1af0c801ff0e5f1387b94d74"
+        }
+    },
+    "extract_dir": "Erebix",
+    "bin": [
+        [
+            "Erebix.exe",
+            "erebix"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Erebix.exe",
+            "Erebix"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/farivarlab/RAWDATA_Viewer"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/farivarlab/RAWDATA_Viewer/releases/download/v$version/Erebix-$version-windows-x64.zip"
+            }
+        }
+    }
+}
