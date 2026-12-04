@@ -23,8 +23,8 @@ has a `…-windows-x64-setup.exe`.
 
 ## Maintaining
 
-Each RAWDATA_Viewer release attaches a ready-made `raw-mri-data-explorer.json`
-with the new version and hash. Replace `bucket/raw-mri-data-explorer.json` with
-it and push; the **Test manifest** workflow installs it with Scoop on Windows.
-The manifest's `checkver`/`autoupdate` blocks also let Scoop's `checkver.ps1 -u`
-update it from the latest GitHub release.
+Publishing a RAWDATA_Viewer release updates `bucket/raw-mri-data-explorer.json` automatically: its
+[Update package managers](https://github.com/farivarlab/RAWDATA_Viewer/actions/workflows/update-packages.yml)
+workflow pushes the release's rendered file here, and the **Test manifest** workflow
+then installs the new version to check it. To update by hand, replace the file
+with the one attached to the release and push.
