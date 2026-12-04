@@ -25,10 +25,19 @@ jobs:
       - name: Install from this checkout
         shell: pwsh
         run: |
-          # `scoop bucket add` needs a Git URL, so install the manifest file directly.
-          scoop install (Join-Path $env:GITHUB_WORKSPACE 'bucket/raw-mri-data-explorer.json')
-          if ($LASTEXITCODE -ne 0) { throw "scoop install failed" }
-          if (-not (Get-Command raw-mri-data-explorer -ErrorAction SilentlyContinue)) { throw "shim missing" }
-          $exe = "$env:USERPROFILE\scoop\apps\raw-mri-data-explorer\current\Raw MRI Data Explorer.exe"
-          if (-not (Test-Path $exe)) { throw "app not installed at $exe" }
-          scoop uninstall raw-mri-data-explorer
+          # `scoop bucket add` needs a Git URL, so install each manifest file directly.
+          # Every manifest is checked, including raw-mri-data-explorer.json, the
+          # name Erebix had before its rename.
+          foreach ($file in Get-ChildItem bucket/*.json) {
+            $name = $file.BaseName
+            $manifest = Get-Content $file -Raw | ConvertFrom-Json
+            scoop install $file.FullName
+            if ($LASTEXITCODE -ne 0) { throw "scoop install $name failed" }
+            foreach ($bin in $manifest.bin) {
+              if (-not (Get-Command $bin[1] -ErrorAction SilentlyContinue)) { throw "${name}: shim $($bin[1]) missing" }
+              $exe = Join-Path "$env:USERPROFILE\scoop\apps\$name\current" $bin[0]
+              if (-not (Test-Path $exe)) { throw "${name}: app not installed at $exe" }
+            }
+            scoop uninstall $name
+            if ($LASTEXITCODE -ne 0) { throw "scoop uninstall $name failed" }
+          }
