@@ -27,7 +27,6 @@ jobs:
         run: |
           # `scoop bucket add` needs a Git URL, so install the manifest file directly.
           scoop install (Join-Path $env:GITHUB_WORKSPACE 'bucket/raw-mri-data-explorer.json')
-aw-mri-data-explorer.json"
           if ($LASTEXITCODE -ne 0) { throw "scoop install failed" }
           if (-not (Get-Command raw-mri-data-explorer -ErrorAction SilentlyContinue)) { throw "shim missing" }
           $exe = "$env:USERPROFILE\scoop\apps\raw-mri-data-explorer\current\Raw MRI Data Explorer.exe"
